@@ -1,0 +1,1453 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRETORIOUS84 — Crew Social Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090b10',
+            panel: '#111520',
+            panel2: '#171c2b',
+            cyanx: '#06b6d4',
+            emeraldx: '#10b981',
+            violetx: '#8b5cf6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .portal-bg {
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(6, 182, 212, 0.12) 0px, transparent 42%),
+        radial-gradient(at 90% 12%, rgba(139, 92, 246, 0.12) 0px, transparent 42%),
+        radial-gradient(at 75% 90%, rgba(16, 185, 129, 0.10) 0px, transparent 40%);
+      background-attachment: fixed;
+    }
+    .dark .portal-bg {
+      background-color: #090b10;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(6, 182, 212, 0.16) 0px, transparent 44%),
+        radial-gradient(at 92% 10%, rgba(139, 92, 246, 0.18) 0px, transparent 42%),
+        radial-gradient(at 80% 88%, rgba(16, 185, 129, 0.12) 0px, transparent 40%);
+      background-attachment: fixed;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .dark .glass {
+      background: rgba(17, 21, 32, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-soft {
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .dark .glass-soft {
+      background: rgba(23, 28, 43, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .accent-grad {
+      background: linear-gradient(135deg, #06b6d4 0%, #10b981 52%, #8b5cf6 100%);
+    }
+    .accent-text {
+      background: linear-gradient(135deg, #22d3ee 0%, #34d399 52%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .story-ring {
+      background: linear-gradient(135deg, #06b6d4, #10b981, #8b5cf6);
+      padding: 2.5px;
+    }
+    .story-ring-seen {
+      background: rgba(148, 163, 184, 0.4);
+      padding: 2.5px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  </style>
+</head>
+<body class="portal-bg text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen overflow-x-hidden transition-colors duration-300">
+
+  <!-- AUTH SCREEN (Shown when not logged in) -->
+  <div id="auth-screen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md glass rounded-3xl p-6 sm:p-8 shadow-2xl pop-in">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl accent-grad flex items-center justify-center shadow-lg shadow-cyanx/25 mb-3">
+          <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight accent-text">PRETORIOUS84</h1>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyanx/15 text-cyan-600 dark:text-cyan-300 border border-cyanx/30">Live</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5">Your private friend-group portal. Instant local accounts, zero errors.</p>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl glass-soft mb-5">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold transition accent-grad text-white shadow">Log In</button>
+        <button id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300">Create Account</button>
+      </div>
+
+      <!-- Inline Error -->
+      <div id="auth-error" class="hidden mb-4 px-3.5 py-2.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-semibold"></div>
+
+      <!-- Auth Form -->
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="signup-extra" class="hidden space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Display Name</label>
+              <input id="auth-name" type="text" placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">@Handle</label>
+              <input id="auth-handle" type="text" placeholder="@alex" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Avatar Color</label>
+              <select id="auth-color" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-panel2 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-cyanx/50">
+                <option value="linear-gradient(135deg,#06b6d4,#10b981)">Cyan Emerald</option>
+                <option value="linear-gradient(135deg,#8b5cf6,#ec4899)">Electric Violet</option>
+                <option value="linear-gradient(135deg,#f59e0b,#ef4444)">Solar Amber</option>
+                <option value="linear-gradient(135deg,#3b82f6,#6366f1)">Cobalt Pulse</option>
+                <option value="linear-gradient(135deg,#14b8a6,#0ea5e9)">Arctic Teal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Avatar Badge</label>
+              <select id="auth-emoji" class="w-full px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-panel2 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-cyanx/50">
+                <option value="">Use Initials</option>
+                <option value="⚡">⚡ Lightning</option>
+                <option value="🚀">🚀 Rocket</option>
+                <option value="🎧">🎧 Music</option>
+                <option value="🎮">🎮 Gamer</option>
+                <option value="🔥">🔥 Fire</option>
+                <option value="🌟">🌟 Star</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Email</label>
+          <input id="auth-email" type="email" required placeholder="you@crew.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Password</label>
+          <input id="auth-password" type="password" required minlength="4" placeholder="At least 4 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50" />
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-2xl accent-grad text-white font-bold text-sm shadow-lg shadow-cyanx/25 hover:opacity-95 transition">Log In to PRETORIOUS84</button>
+      </form>
+
+      <!-- Quick existing accounts picker on login screen -->
+      <div id="quick-accounts-wrap" class="hidden mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Quick Switch</p>
+        <div id="quick-accounts-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+        <span id="auth-member-hint">Start fresh with your own account</span>
+        <button onclick="toggleTheme()" class="hover:text-cyanx transition">Theme</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PORTAL APP -->
+  <div id="app" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 z-30 glass border-r border-t-0 border-b-0 border-l-0 px-4 py-6">
+      <div class="flex items-center gap-3 px-2 mb-7">
+        <div class="w-10 h-10 rounded-2xl accent-grad flex items-center justify-center shadow-lg shadow-cyanx/20 shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-lg font-bold tracking-tight accent-text leading-none">PRETORIOUS84</h1>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Crew Hub</p>
+        </div>
+      </div>
+
+      <nav id="desktop-nav" class="flex-1 space-y-1.5"></nav>
+
+      <button onclick="openSwitchModal()" class="mt-4 w-full py-2.5 px-3 rounded-2xl glass-soft hover:border-cyanx/50 text-xs font-bold flex items-center justify-center gap-2 transition">
+        <span>🔄</span> Switch / Add Account
+      </button>
+
+      <!-- Current User Footer -->
+      <div class="mt-3 flex items-center gap-2">
+        <button onclick="navigate('profile')" class="flex-1 min-w-0 flex items-center gap-2.5 p-2 rounded-2xl hover:bg-slate-200/60 dark:hover:bg-white/5 transition text-left">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shadow-sm shrink-0"></div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-name" class="text-xs font-bold truncate"></p>
+            <p id="sidebar-handle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate"></p>
+          </div>
+        </button>
+        <button onclick="signOut()" title="Sign Out" class="p-2.5 rounded-2xl hover:bg-rose-500/15 text-slate-400 hover:text-rose-500 transition shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center + Right Wrapper -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-20 glass border-t-0 border-l-0 border-r-0 px-4 sm:px-6 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 lg:hidden shrink-0">
+            <div class="w-8 h-8 rounded-xl accent-grad flex items-center justify-center shadow">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <span class="font-display text-sm font-bold accent-text">P84</span>
+          </div>
+
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="text" placeholder="Search posts, crew, events..." oninput="handleSearch(this.value)" class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-cyanx/50 placeholder:text-slate-400 transition" />
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openSwitchModal()" title="Switch Account" class="lg:hidden p-2.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-xs">🔄</button>
+
+            <button onclick="toggleTheme()" title="Toggle Theme" class="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200/70 dark:border-white/10 transition">
+              <span id="theme-icon"></span>
+            </button>
+
+            <div class="relative">
+              <button onclick="toggleNotifs()" title="Notifications" class="relative p-2.5 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200/70 dark:border-white/10 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span id="notif-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-cyanx text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+              </button>
+              <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 glass rounded-2xl shadow-2xl overflow-hidden z-50 pop-in">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200/70 dark:border-white/10">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider">Notifications</h3>
+                  <button onclick="markAllRead()" class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline">Mark read</button>
+                </div>
+                <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-200/50 dark:divide-white/5"></div>
+              </div>
+            </div>
+
+            <button onclick="navigate('profile')" class="lg:hidden">
+              <div id="mobile-header-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shadow-sm"></div>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Grid (Content + Desktop Right Panel) -->
+      <div class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 pb-28 lg:pb-10 grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <main id="main-content" class="xl:col-span-8 min-w-0"></main>
+        <aside id="right-panel" class="hidden xl:block xl:col-span-4 space-y-5"></aside>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav id="mobile-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass border-b-0 border-l-0 border-r-0 px-2 py-2 flex items-center justify-around"></nav>
+  </div>
+
+  <!-- Switch Account Modal -->
+  <div id="switch-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-sm rounded-3xl p-6 shadow-2xl pop-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold">Switch Account</h3>
+        <button onclick="closeSwitchModal()" class="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-white/10">✕</button>
+      </div>
+      <div id="switch-list" class="space-y-2 max-h-64 overflow-y-auto mb-4"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeSwitchModal(); goCreateAccount();" class="py-2.5 rounded-2xl accent-grad text-white text-xs font-bold">+ New Account</button>
+        <button onclick="closeSwitchModal(); signOut();" class="py-2.5 rounded-2xl glass-soft text-xs font-bold text-rose-500">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Story Modal -->
+  <div id="add-story-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl pop-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold">Drop a 24h Story</h3>
+        <button onclick="closeAddStoryModal()" class="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-white/10">✕</button>
+      </div>
+      <div class="space-y-3.5">
+        <textarea id="story-text" rows="3" maxlength="140" placeholder="Share a quick moment..." class="w-full p-3 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50"></textarea>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="story-emoji" type="text" value="✨" maxlength="4" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center text-xl" />
+          <select id="story-bg" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-panel2 border border-slate-200 dark:border-white/10 text-xs">
+            <option value="linear-gradient(135deg,#06b6d4,#10b981)">Cyan Emerald</option>
+            <option value="linear-gradient(135deg,#8b5cf6,#ec4899)">Electric Violet</option>
+            <option value="linear-gradient(135deg,#f59e0b,#ef4444)">Sunset Flame</option>
+            <option value="linear-gradient(135deg,#0f172a,#334155)">Midnight Slate</option>
+          </select>
+        </div>
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Optional Photo Upload
+          <input id="story-file" type="file" accept="image/*" class="mt-1 block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanx/15 file:text-cyan-600 dark:file:text-cyan-300" />
+        </label>
+        <button onclick="submitStory()" class="w-full py-3 rounded-2xl accent-grad text-white text-sm font-bold shadow-lg shadow-cyanx/20">Share Story</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Viewer Modal -->
+  <div id="story-viewer" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="story-viewer-card" class="relative w-full max-w-sm h-[78vh] max-h-[640px] rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between p-5 text-white pop-in">
+      <div class="relative z-10">
+        <div class="w-full h-1 bg-white/25 rounded-full overflow-hidden mb-4">
+          <div id="story-progress" class="h-full bg-white rounded-full transition-all duration-100 ease-linear" style="width:0%"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div id="sv-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-extrabold bg-white/20 border border-white/30"></div>
+            <div>
+              <p id="sv-name" class="text-sm font-bold leading-tight drop-shadow"></p>
+              <p id="sv-time" class="text-[11px] text-white/80 drop-shadow"></p>
+            </div>
+          </div>
+          <button onclick="closeStoryViewer()" class="p-2 rounded-full bg-black/30 hover:bg-black/50">✕</button>
+        </div>
+      </div>
+      <div class="relative z-10 text-center px-3">
+        <div id="sv-emoji" class="text-6xl mb-3 drop-shadow-lg"></div>
+        <p id="sv-caption" class="text-xl font-extrabold leading-snug drop-shadow"></p>
+      </div>
+      <div class="relative z-10 flex items-center justify-center gap-2.5">
+        <button onclick="replyStory('❤️')" class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 text-xl transition hover:scale-110">❤️</button>
+        <button onclick="replyStory('🔥')" class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 text-xl transition hover:scale-110">🔥</button>
+        <button onclick="replyStory('😂')" class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 text-xl transition hover:scale-110">😂</button>
+        <button onclick="replyStory('⚡')" class="w-11 h-11 rounded-full bg-white/20 hover:bg-white/35 text-xl transition hover:scale-110">⚡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div id="event-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl pop-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold">Create a Plan</h3>
+        <button onclick="closeEventModal()" class="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-white/10">✕</button>
+      </div>
+      <div class="space-y-3.5">
+        <input id="ev-title" type="text" placeholder="Event title (e.g., Friday Night Gaming)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="ev-date" type="text" placeholder="Fri • 8:00 PM" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm" />
+          <input id="ev-emoji" type="text" value="🎉" maxlength="4" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-center text-base" />
+        </div>
+        <input id="ev-location" type="text" placeholder="Location or Voice Channel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm" />
+        <textarea id="ev-desc" rows="2" placeholder="Details..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm"></textarea>
+        <button onclick="submitEvent()" class="w-full py-3 rounded-2xl accent-grad text-white text-sm font-bold shadow-lg shadow-cyanx/20">Post Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-wrap" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const STORE_KEY = 'pretorious84_portal_v1';
+    const REACTIONS = ['❤️', '🔥', '😂', '⚡', '👏'];
+    const MOODS = ['Chill', 'Hyped', 'Gaming', 'Music', 'Late Night', 'Plans'];
+    const ROOMS = [
+      { id: 'general', name: '# general', desc: 'Main hangout chat for the whole crew' },
+      { id: 'music-drop', name: '# music-drop', desc: 'Share tracks, beats & playlists' },
+      { id: 'gaming', name: '# gaming', desc: 'Lobby codes, clips & squad-ups' },
+      { id: 'plans', name: '# plans', desc: 'Coordinate hangouts & weekends' },
+    ];
+    const NAV = [
+      { id: 'feed', label: 'Feed', icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+      { id: 'rooms', label: 'Rooms', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      { id: 'events', label: 'Events', icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+      { id: 'crew', label: 'Crew', icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+      { id: 'saved', label: 'Saved', icon: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' },
+    ];
+
+    function defaultDB() {
+      return {
+        theme: 'dark',
+        currentUserId: null,
+        users: [],
+        posts: [],
+        stories: [],
+        messages: [],
+        events: [],
+        notifications: [],
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultDB();
+        const parsed = JSON.parse(raw);
+        return { ...defaultDB(), ...parsed };
+      } catch (err) {
+        console.warn('localStorage load failed, resetting safely:', err);
+        return defaultDB();
+      }
+    }
+
+    function saveDB() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      } catch (err) {
+        toast('Storage full — try a smaller image.');
+      }
+    }
+
+    let db = loadDB();
+    let ui = {
+      authTab: 'login',
+      view: 'feed',
+      feedFilter: 'all',
+      search: '',
+      activeRoom: 'general',
+      openComments: {},
+      composer: { mood: 'Chill', imgData: '', imgUrl: '', showPoll: false, showImg: false },
+    };
+    let storyTimer = null;
+    let activeStoryId = null;
+
+    // Utilities
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function uid(prefix) { return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function initials(name) {
+      const p = String(name || 'U').trim().split(/\s+/);
+      return ((p[0]?.[0] || '') + (p[1]?.[0] || p[0]?.[1] || '')).toUpperCase() || 'U';
+    }
+    function avatarContent(u) { return u?.emoji ? esc(u.emoji) : initials(u?.name); }
+    function timeAgo(ts) {
+      const diff = Math.floor((Date.now() - (ts || Date.now())) / 1000);
+      if (diff < 60) return 'Just now';
+      if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+      if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+      return Math.floor(diff / 86400) + 'd ago';
+    }
+    function me() { return db.users.find((u) => u.id === db.currentUserId) || null; }
+    function getUser(id) {
+      return db.users.find((u) => u.id === id) || { id, name: 'Member', handle: '@member', color: 'linear-gradient(135deg,#64748b,#334155)', emoji: '' };
+    }
+    function totalReacts(p) {
+      return Object.values(p.reactions || {}).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+    }
+
+    function toast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto glass px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 border border-cyanx/30 pop-in';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-cyanx shrink-0"></span><span>${esc(msg)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.22s ease';
+        setTimeout(() => el.remove(), 240);
+      }, 2600);
+    }
+
+    function pushNotif(toId, text, emoji) {
+      const cur = me();
+      if (!cur || !toId || toId === cur.id) return;
+      db.notifications.unshift({ id: uid('n'), toId, fromId: cur.id, text, emoji: emoji || '✨', read: false, createdAt: Date.now() });
+      saveDB();
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', db.theme === 'dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.innerHTML = db.theme === 'dark'
+          ? '<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>'
+          : '<svg class="w-4 h-4 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
+    }
+
+    function toggleTheme() {
+      db.theme = db.theme === 'dark' ? 'light' : 'dark';
+      saveDB();
+      applyTheme();
+    }
+
+    // Auth Logic
+    function switchAuthTab(tab) {
+      ui.authTab = tab;
+      const isUp = tab === 'signup';
+      document.getElementById('signup-extra').classList.toggle('hidden', !isUp);
+      document.getElementById('auth-submit-btn').textContent = isUp ? 'Create Account & Enter' : 'Log In to PRETORIOUS84';
+      document.getElementById('tab-login').className = !isUp ? 'py-2 rounded-xl text-xs font-bold transition accent-grad text-white shadow' : 'py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300';
+      document.getElementById('tab-signup').className = isUp ? 'py-2 rounded-xl text-xs font-bold transition accent-grad text-white shadow' : 'py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300';
+      document.getElementById('auth-error').classList.add('hidden');
+    }
+
+    function showAuthErr(msg) {
+      const el = document.getElementById('auth-error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      document.getElementById('auth-error').classList.add('hidden');
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+
+      if (ui.authTab === 'signup') {
+        const name = document.getElementById('auth-name').value.trim();
+        let handle = document.getElementById('auth-handle').value.trim().toLowerCase().replace(/\s+/g, '');
+        if (!name) return showAuthErr('Please enter a Display Name.');
+        if (!handle) handle = '@' + name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14);
+        if (!handle.startsWith('@')) handle = '@' + handle;
+        if (db.users.some((u) => u.email.toLowerCase() === email)) return showAuthErr('An account with that email already exists. Try logging in.');
+        if (db.users.some((u) => u.handle.toLowerCase() === handle)) return showAuthErr('That @handle is already taken.');
+
+        const newUser = {
+          id: uid('u'),
+          name,
+          handle,
+          email,
+          password,
+          color: document.getElementById('auth-color').value,
+          emoji: document.getElementById('auth-emoji').value,
+          bio: db.users.length === 0 ? 'Founding Member #1 of PRETORIOUS84.' : 'Joined the PRETORIOUS84 crew!',
+          isFounder: db.users.length === 0,
+          joinedAt: Date.now(),
+        };
+        db.users.push(newUser);
+        db.currentUserId = newUser.id;
+        saveDB();
+        document.getElementById('auth-form').reset();
+        toast(newUser.isFounder ? 'Welcome Founder #1! 👑' : `Welcome to PRETORIOUS84, ${newUser.name}!`);
+        boot();
+      } else {
+        const user = db.users.find((u) => u.email.toLowerCase() === email);
+        if (!user) return showAuthErr('No account found for that email. Switch to "Create Account" first.');
+        if (user.password !== password) return showAuthErr('Incorrect password. Please try again.');
+        db.currentUserId = user.id;
+        saveDB();
+        document.getElementById('auth-form').reset();
+        toast(`Welcome back, ${user.name}!`);
+        boot();
+      }
+    }
+
+    function quickLogin(userId) {
+      db.currentUserId = userId;
+      saveDB();
+      closeSwitchModal();
+      const u = me();
+      if (u) toast(`Switched to ${u.name}`);
+      boot();
+    }
+
+    function goCreateAccount() {
+      db.currentUserId = null;
+      saveDB();
+      switchAuthTab('signup');
+      boot();
+    }
+
+    function signOut() {
+      db.currentUserId = null;
+      saveDB();
+      toast('Signed out');
+      boot();
+    }
+
+    // Modals
+    function openSwitchModal() {
+      const list = document.getElementById('switch-list');
+      list.innerHTML = db.users.map((u) => `
+        <button onclick="quickLogin('${u.id}')" class="w-full flex items-center gap-3 p-2.5 rounded-2xl glass-soft hover:border-cyanx/50 transition text-left ${u.id === db.currentUserId ? 'ring-2 ring-cyanx' : ''}">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0" style="background:${u.color}">${avatarContent(u)}</div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold truncate">${esc(u.name)} ${u.isFounder ? '👑' : ''}</p>
+            <p class="text-[11px] text-slate-400 truncate">${esc(u.handle)}</p>
+          </div>
+          ${u.id === db.currentUserId ? '<span class="text-[10px] font-bold text-cyanx">ACTIVE</span>' : ''}
+        </button>
+      `).join('');
+      document.getElementById('switch-modal').classList.remove('hidden');
+    }
+    function closeSwitchModal() { document.getElementById('switch-modal').classList.add('hidden'); }
+    function openAddStoryModal() { document.getElementById('add-story-modal').classList.remove('hidden'); }
+    function closeAddStoryModal() { document.getElementById('add-story-modal').classList.add('hidden'); }
+    function openEventModal() { document.getElementById('event-modal').classList.remove('hidden'); }
+    function closeEventModal() { document.getElementById('event-modal').classList.add('hidden'); }
+
+    // Navigation & Shell
+    function navigate(view) {
+      ui.view = view;
+      renderChrome();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function handleSearch(val) { ui.search = val.trim().toLowerCase(); renderMain(); }
+    function toggleNotifs() { document.getElementById('notif-popover').classList.toggle('hidden'); }
+    function markAllRead() {
+      db.notifications.forEach((n) => { if (n.toId === db.currentUserId) n.read = true; });
+      saveDB();
+      renderNotifs();
+      toast('All notifications marked read');
+    }
+
+    function renderChrome() {
+      const user = me();
+      document.getElementById('desktop-nav').innerHTML = NAV.map((item) => {
+        const active = ui.view === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition ${active ? 'accent-grad text-white shadow-lg shadow-cyanx/20' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/5'}">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span>${item.label}</span>
+          </button>`;
+      }).join('');
+
+      document.getElementById('mobile-nav').innerHTML = NAV.map((item) => {
+        const active = ui.view === item.id;
+        return `
+          <button onclick="navigate('${item.id}')" class="flex flex-col items-center gap-1 px-3 py-1.5 rounded-2xl transition ${active ? 'text-cyanx font-bold' : 'text-slate-500 dark:text-slate-400'}">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${active ? '2.4' : '2'}" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span class="text-[10px]">${item.label}</span>
+          </button>`;
+      }).join('');
+
+      if (user) {
+        const av = avatarContent(user);
+        ['sidebar-avatar', 'mobile-header-avatar'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) { el.textContent = av; el.style.background = user.color; }
+        });
+        document.getElementById('sidebar-name').textContent = user.name;
+        document.getElementById('sidebar-handle').textContent = user.handle;
+      }
+
+      renderNotifs();
+      renderRightPanel();
+    }
+
+    function renderNotifs() {
+      const mine = db.notifications.filter((n) => n.toId === db.currentUserId);
+      const unread = mine.filter((n) => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+      const list = document.getElementById('notif-list');
+      list.innerHTML = mine.length ? mine.map((n) => `
+        <div class="px-4 py-3 flex items-start gap-3 ${n.read ? 'opacity-65' : 'bg-cyanx/5'}">
+          <span class="text-lg shrink-0">${esc(n.emoji)}</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-medium leading-snug">${esc(n.text)}</p>
+            <p class="text-[10px] text-slate-400 mt-1">${timeAgo(n.createdAt)}</p>
+          </div>
+          ${!n.read ? '<span class="w-2 h-2 rounded-full bg-cyanx mt-1.5 shrink-0"></span>' : ''}
+        </div>`).join('') : `<div class="p-6 text-center text-xs text-slate-400">No notifications yet.</div>`;
+    }
+
+    function renderRightPanel() {
+      const panel = document.getElementById('right-panel');
+      if (!panel) return;
+      const tags = {};
+      db.posts.forEach((p) => { const t = p.mood || 'Chill'; tags[t] = (tags[t] || 0) + 1; });
+      const topTags = Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      panel.innerHTML = `
+        <div class="glass rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Crew Online</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emeraldx/15 text-emerald-500">${db.users.length}</span>
+          </div>
+          <div class="space-y-2.5">
+            ${db.users.slice(0, 6).map((u) => `
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-white" style="background:${u.color}">${avatarContent(u)}</div>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emeraldx ring-2 ring-white dark:ring-panel"></span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold truncate">${esc(u.name)} ${u.isFounder ? '👑' : ''}</p>
+                    <p class="text-[10px] text-slate-400 truncate">${esc(u.handle)}</p>
+                  </div>
+                </div>
+                ${u.id !== db.currentUserId ? `<button onclick="waveUser('${u.id}','${esc(u.name)}')" class="px-2.5 py-1 rounded-full glass-soft hover:bg-cyanx hover:text-white text-[10px] font-bold transition">Wave</button>` : '<span class="text-[10px] text-slate-400">You</span>'}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Trending Vibes</h3>
+          ${topTags.length ? `<div class="flex flex-wrap gap-2">${topTags.map(([t, c]) => `<button onclick="handleSearch('${esc(t)}'); document.getElementById('global-search').value='${esc(t)}'" class="px-3 py-1.5 rounded-full glass-soft text-xs font-semibold hover:border-cyanx/50 transition">#${esc(t)} <span class="text-slate-400 ml-1">${c}</span></button>`).join('')}</div>` : `<p class="text-xs text-slate-400">Post something to start trending tags.</p>`}
+        </div>
+      `;
+    }
+
+    // Main Router
+    function renderMain() {
+      const m = document.getElementById('main-content');
+      if (ui.view === 'feed') m.innerHTML = viewFeed();
+      else if (ui.view === 'saved') m.innerHTML = viewSaved();
+      else if (ui.view === 'rooms') m.innerHTML = viewRooms();
+      else if (ui.view === 'events') m.innerHTML = viewEvents();
+      else if (ui.view === 'crew') m.innerHTML = viewCrew();
+      else if (ui.view === 'profile') m.innerHTML = viewProfile();
+
+      if (ui.view === 'rooms') {
+        const box = document.getElementById('chat-box');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    // Stories
+    function renderStoriesBar() {
+      const cutoff = Date.now() - 86400000;
+      const active = db.stories.filter((s) => s.createdAt >= cutoff);
+      return `
+        <section class="mb-5">
+          <div class="flex items-center gap-4 overflow-x-auto no-scrollbar pb-2">
+            <button onclick="openAddStoryModal()" class="flex flex-col items-center gap-1.5 shrink-0 group">
+              <div class="w-16 h-16 rounded-full border-2 border-dashed border-cyanx/60 flex items-center justify-center bg-cyanx/10 group-hover:scale-105 transition">
+                <span class="text-2xl text-cyanx font-light">+</span>
+              </div>
+              <span class="text-[11px] font-semibold">Add Story</span>
+            </button>
+            ${active.map((s) => {
+              const u = getUser(s.authorId);
+              const seen = (s.seenBy || []).includes(db.currentUserId);
+              return `
+                <button onclick="openStory('${s.id}')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                  <div class="rounded-full ${seen ? 'story-ring-seen' : 'story-ring'} group-hover:scale-105 transition">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center text-sm font-extrabold text-white ring-2 ring-white dark:ring-obsidian" style="background:${u.color}">${avatarContent(u)}</div>
+                  </div>
+                  <span class="text-[11px] font-semibold max-w-[66px] truncate">${esc(u.name.split(' ')[0])}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </section>`;
+    }
+
+    function submitStory() {
+      const text = document.getElementById('story-text').value.trim();
+      const emoji = document.getElementById('story-emoji').value.trim() || '✨';
+      const bg = document.getElementById('story-bg').value;
+      const file = document.getElementById('story-file').files[0];
+
+      const finish = (imgData) => {
+        if (!text && !imgData) return toast('Add a caption or choose a photo.');
+        db.stories.unshift({ id: uid('st'), authorId: db.currentUserId, text, emoji, bg, imgData: imgData || '', seenBy: [db.currentUserId], createdAt: Date.now() });
+        saveDB();
+        document.getElementById('story-text').value = '';
+        document.getElementById('story-file').value = '';
+        closeAddStoryModal();
+        renderMain();
+        toast('Story posted for 24h!');
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => finish(reader.result);
+        reader.onerror = () => finish('');
+        reader.readAsDataURL(file);
+      } else finish('');
+    }
+
+    function openStory(id) {
+      const s = db.stories.find((x) => x.id === id);
+      if (!s) return;
+      activeStoryId = id;
+      const u = getUser(s.authorId);
+      const card = document.getElementById('story-viewer-card');
+      card.style.background = s.imgData ? `linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.65)), url('${s.imgData}') center/cover` : s.bg;
+      document.getElementById('sv-avatar').textContent = avatarContent(u);
+      document.getElementById('sv-name').textContent = u.name;
+      document.getElementById('sv-time').textContent = timeAgo(s.createdAt);
+      document.getElementById('sv-emoji').textContent = s.imgData ? '' : (s.emoji || '');
+      document.getElementById('sv-caption').textContent = s.text || '';
+      document.getElementById('story-viewer').classList.remove('hidden');
+
+      if (!(s.seenBy || []).includes(db.currentUserId)) {
+        s.seenBy = [...(s.seenBy || []), db.currentUserId];
+        saveDB();
+      }
+      clearInterval(storyTimer);
+      let pct = 0;
+      const bar = document.getElementById('story-progress');
+      bar.style.width = '0%';
+      storyTimer = setInterval(() => {
+        pct += 2;
+        bar.style.width = pct + '%';
+        if (pct >= 100) closeStoryViewer();
+      }, 120);
+    }
+
+    function closeStoryViewer() {
+      clearInterval(storyTimer);
+      document.getElementById('story-viewer').classList.add('hidden');
+      renderMain();
+    }
+
+    function replyStory(emoji) {
+      const s = db.stories.find((x) => x.id === activeStoryId);
+      const cur = me();
+      if (s && cur) {
+        pushNotif(s.authorId, `${cur.name} reacted ${emoji} to your story.`, emoji);
+        toast(`Sent ${emoji} reply!`);
+      }
+      closeStoryViewer();
+    }
+
+    // Feed View
+    function viewFeed() {
+      const cur = me();
+      let list = [...db.posts];
+      if (ui.feedFilter === 'popular') list.sort((a, b) => totalReacts(b) - totalReacts(a));
+      else if (ui.feedFilter === 'polls') list = list.filter((p) => !!p.poll);
+      else if (ui.feedFilter === 'media') list = list.filter((p) => !!(p.imgData || p.imgUrl));
+      if (ui.search) {
+        list = list.filter((p) => {
+          const u = getUser(p.authorId);
+          return (p.text || '').toLowerCase().includes(ui.search) || (p.mood || '').toLowerCase().includes(ui.search) || u.name.toLowerCase().includes(ui.search);
+        });
+      }
+
+      return `
+        <div class="pop-in">
+          ${renderStoriesBar()}
+
+          <!-- Rich Composer -->
+          <div class="glass rounded-3xl p-4 sm:p-5 mb-5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0" style="background:${cur?.color || '#06b6d4'}">${avatarContent(cur)}</div>
+              <div class="flex-1 min-w-0">
+                <textarea id="comp-text" rows="2" placeholder="What's happening in PRETORIOUS84?" class="w-full bg-transparent text-sm sm:text-[15px] placeholder:text-slate-400 focus:outline-none resize-none"></textarea>
+
+                ${ui.composer.showImg ? `
+                  <div class="mt-2.5 p-3 rounded-2xl glass-soft space-y-2">
+                    <input id="comp-img-url" type="url" value="${esc(ui.composer.imgUrl)}" oninput="ui.composer.imgUrl=this.value" placeholder="Paste image URL (https://...)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-obsidian/60 border border-slate-200 dark:border-white/10 text-xs focus:outline-none" />
+                    <input id="comp-img-file" type="file" accept="image/*" onchange="handleComposerFile(this)" class="block w-full text-xs text-slate-400 file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-cyanx/15 file:text-cyan-600 dark:file:text-cyan-300" />
+                    ${ui.composer.imgData ? `<p class="text-[11px] font-semibold text-emerald-500">Photo attached ✓</p>` : ''}
+                  </div>` : ''}
+
+                ${ui.composer.showPoll ? `
+                  <div class="mt-2.5 p-3.5 rounded-2xl glass-soft space-y-2">
+                    <input id="poll-q" type="text" placeholder="Ask a poll question..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-obsidian/60 border border-slate-200 dark:border-white/10 text-xs font-semibold focus:outline-none" />
+                    <input id="poll-o1" type="text" placeholder="Option 1" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian/60 border border-slate-200 dark:border-white/10 text-xs focus:outline-none" />
+                    <input id="poll-o2" type="text" placeholder="Option 2" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian/60 border border-slate-200 dark:border-white/10 text-xs focus:outline-none" />
+                    <input id="poll-o3" type="text" placeholder="Option 3 (optional)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian/60 border border-slate-200 dark:border-white/10 text-xs focus:outline-none" />
+                  </div>` : ''}
+
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-1">
+                  ${MOODS.map((m) => `<button onclick="ui.composer.mood='${m}'; renderMain();" class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 transition ${ui.composer.mood === m ? 'bg-cyanx text-white' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300'}">#${m}</button>`).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-3 mt-2 border-t border-slate-200/60 dark:border-white/10">
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="ui.composer.showImg=!ui.composer.showImg; renderMain();" class="px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-white/10 ${ui.composer.showImg ? 'text-cyanx' : 'text-slate-500 dark:text-slate-300'}">📸 Photo</button>
+                    <button onclick="ui.composer.showPoll=!ui.composer.showPoll; renderMain();" class="px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-slate-200/70 dark:hover:bg-white/10 ${ui.composer.showPoll ? 'text-violetx' : 'text-slate-500 dark:text-slate-300'}">📊 Poll</button>
+                  </div>
+                  <button onclick="submitPost()" class="px-5 py-2 rounded-full accent-grad text-white text-xs font-bold shadow-md shadow-cyanx/20 hover:opacity-95 transition">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-2 mb-5 overflow-x-auto no-scrollbar">
+            ${[{id:'all',l:'All Vibes'},{id:'popular',l:'🔥 Popular'},{id:'polls',l:'📊 Polls'},{id:'media',l:'📸 Media'}].map((t) => `
+              <button onclick="ui.feedFilter='${t.id}'; renderMain();" class="px-4 py-2 rounded-full text-xs font-bold shrink-0 transition ${ui.feedFilter===t.id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'glass text-slate-600 dark:text-slate-300'}">${t.l}</button>
+            `).join('')}
+          </div>
+
+          <!-- Posts -->
+          <div class="space-y-5">
+            ${list.length ? list.map(renderPost).join('') : `
+              <div class="glass rounded-3xl p-10 text-center">
+                <p class="text-4xl mb-3">🚀</p>
+                <p class="text-base font-extrabold">The feed is fresh and ready</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Drop the first post above or switch accounts to interact with your crew.</p>
+              </div>`}
+          </div>
+        </div>`;
+    }
+
+    function viewSaved() {
+      const list = db.posts.filter((p) => (p.savedBy || []).includes(db.currentUserId));
+      return `
+        <div class="pop-in">
+          <div class="mb-5">
+            <h2 class="font-display text-2xl font-bold">Saved Moments</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Posts and polls you've bookmarked.</p>
+          </div>
+          <div class="space-y-5">
+            ${list.length ? list.map(renderPost).join('') : `<div class="glass rounded-3xl p-12 text-center"><p class="text-4xl mb-2">🔖</p><p class="text-sm font-bold">Nothing saved yet</p></div>`}
+          </div>
+        </div>`;
+    }
+
+    function renderPost(p) {
+      const u = getUser(p.authorId);
+      const mine = p.authorId === db.currentUserId;
+      const saved = (p.savedBy || []).includes(db.currentUserId);
+      const comments = p.comments || [];
+      const open = !!ui.openComments[p.id];
+      const img = p.imgData || p.imgUrl;
+
+      let pollHtml = '';
+      if (p.poll) {
+        const total = p.poll.options.reduce((s, o) => s + o.votes.length, 0);
+        const voted = p.poll.options.some((o) => o.votes.includes(db.currentUserId));
+        pollHtml = `
+          <div class="mt-4 p-4 rounded-2xl glass-soft space-y-2">
+            <p class="text-sm font-bold">${esc(p.poll.question)}</p>
+            ${p.poll.options.map((o) => {
+              const sel = o.votes.includes(db.currentUserId);
+              const pct = voted && total ? Math.round((o.votes.length / total) * 100) : 0;
+              return `
+                <button onclick="votePoll('${p.id}','${o.id}')" class="relative w-full text-left px-3.5 py-2.5 rounded-xl overflow-hidden border transition ${sel ? 'border-cyanx' : 'border-slate-200 dark:border-white/10 hover:border-cyanx/50'}">
+                  ${voted ? `<div class="absolute inset-y-0 left-0 ${sel ? 'bg-cyanx/25' : 'bg-slate-300/30 dark:bg-white/10'}" style="width:${pct}%"></div>` : ''}
+                  <div class="relative flex items-center justify-between text-xs font-semibold">
+                    <span>${esc(o.label)} ${sel ? '✓' : ''}</span>
+                    ${voted ? `<span>${pct}% (${o.votes.length})</span>` : ''}
+                  </div>
+                </button>`;
+            }).join('')}
+            <p class="text-[11px] text-slate-400">${total} vote${total === 1 ? '' : 's'}</p>
+          </div>`;
+      }
+
+      return `
+        <article class="glass rounded-3xl p-4 sm:p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0" style="background:${u.color}">${avatarContent(u)}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm font-bold truncate">${esc(u.name)}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyanx/15 text-cyan-600 dark:text-cyan-300">#${esc(p.mood || 'Chill')}</span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${esc(u.handle)} • ${timeAgo(p.createdAt)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="sharePost('${p.id}')" title="Share" class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-white/10 text-slate-400 transition">🔗</button>
+              <button onclick="toggleSave('${p.id}')" title="Save" class="p-2 rounded-full hover:bg-slate-200/70 dark:hover:bg-white/10 transition ${saved ? 'text-amber-400' : 'text-slate-400'}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              ${mine ? `<button onclick="deletePost('${p.id}')" title="Delete" class="p-2 rounded-full hover:bg-rose-500/15 text-slate-400 hover:text-rose-500 transition">🗑</button>` : ''}
+            </div>
+          </div>
+
+          ${p.text ? `<p class="mt-3 text-sm sm:text-[15px] leading-relaxed whitespace-pre-line">${esc(p.text)}</p>` : ''}
+          ${img ? `<div class="mt-3 rounded-2xl overflow-hidden bg-slate-200 dark:bg-white/5 max-h-96"><img src="${esc(img)}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover max-h-96" /></div>` : ''}
+          ${pollHtml}
+
+          <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${REACTIONS.map((em) => {
+                const arr = (p.reactions && p.reactions[em]) || [];
+                const active = arr.includes(db.currentUserId);
+                return `<button onclick="toggleReact('${p.id}','${em}')" class="px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition hover:scale-105 ${active ? 'bg-cyanx/20 text-cyan-500 border border-cyanx/40' : 'bg-slate-100 dark:bg-white/5 border border-transparent'}"><span>${em}</span>${arr.length ? `<span>${arr.length}</span>` : ''}</button>`;
+              }).join('')}
+            </div>
+            <button onclick="ui.openComments['${p.id}']=!ui.openComments['${p.id}']; renderMain();" class="px-3 py-1 rounded-full text-xs font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-white/10">💬 ${comments.length}</button>
+          </div>
+
+          ${open ? `
+            <div class="mt-3 pt-3 border-t border-slate-200/50 dark:border-white/5 space-y-3 pop-in">
+              ${comments.map((c) => {
+                const ca = getUser(c.authorId);
+                const likes = c.likes || [];
+                const liked = likes.includes(db.currentUserId);
+                return `
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-extrabold text-white shrink-0" style="background:${ca.color}">${avatarContent(ca)}</div>
+                    <div class="flex-1 glass-soft rounded-2xl px-3.5 py-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold">${esc(ca.name)}</span>
+                        <span class="text-[10px] text-slate-400">${timeAgo(c.createdAt)}</span>
+                      </div>
+                      <p class="text-xs mt-1 leading-relaxed">${esc(c.text)}</p>
+                      <button onclick="likeComment('${p.id}','${c.id}')" class="mt-1 text-[11px] font-semibold ${liked ? 'text-cyanx' : 'text-slate-400'}">${liked ? '❤️' : '🤍'} ${likes.length}</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+              <div class="flex items-center gap-2 pt-1">
+                <input id="c-in-${p.id}" type="text" placeholder="Write a comment..." onkeydown="if(event.key==='Enter') submitComment('${p.id}')" class="flex-1 px-3.5 py-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-cyanx/40" />
+                <button onclick="submitComment('${p.id}')" class="px-4 py-2 rounded-full accent-grad text-white text-xs font-bold">Send</button>
+              </div>
+            </div>` : ''}
+        </article>`;
+    }
+
+    function handleComposerFile(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { ui.composer.imgData = reader.result; renderMain(); };
+      reader.readAsDataURL(file);
+    }
+
+    function submitPost() {
+      const text = (document.getElementById('comp-text')?.value || '').trim();
+      let poll = null;
+      if (ui.composer.showPoll) {
+        const q = (document.getElementById('poll-q')?.value || '').trim();
+        const opts = ['poll-o1', 'poll-o2', 'poll-o3']
+          .map((id) => (document.getElementById(id)?.value || '').trim())
+          .filter(Boolean)
+          .map((label, i) => ({ id: 'o' + i, label, votes: [] }));
+        if (q && opts.length >= 2) poll = { question: q, options: opts };
+      }
+      if (!text && !ui.composer.imgData && !ui.composer.imgUrl && !poll) {
+        return toast('Add text, a photo, or a poll first.');
+      }
+      db.posts.unshift({
+        id: uid('p'),
+        authorId: db.currentUserId,
+        mood: ui.composer.mood,
+        text,
+        imgData: ui.composer.imgData,
+        imgUrl: ui.composer.imgUrl.trim(),
+        poll,
+        reactions: {},
+        savedBy: [],
+        comments: [],
+        createdAt: Date.now(),
+      });
+      ui.composer = { mood: 'Chill', imgData: '', imgUrl: '', showPoll: false, showImg: false };
+      saveDB();
+      renderMain();
+      renderRightPanel();
+      toast('Posted to PRETORIOUS84!');
+    }
+
+    function toggleReact(postId, em) {
+      const p = db.posts.find((x) => x.id === postId);
+      if (!p) return;
+      p.reactions = p.reactions || {};
+      const set = new Set(p.reactions[em] || []);
+      if (set.has(db.currentUserId)) set.delete(db.currentUserId);
+      else {
+        set.add(db.currentUserId);
+        pushNotif(p.authorId, `${me()?.name || 'Someone'} reacted ${em} to your post.`, em);
+      }
+      p.reactions[em] = [...set];
+      saveDB();
+      renderMain();
+    }
+
+    function votePoll(postId, optId) {
+      const p = db.posts.find((x) => x.id === postId);
+      if (!p || !p.poll) return;
+      p.poll.options.forEach((o) => {
+        o.votes = o.votes.filter((id) => id !== db.currentUserId);
+        if (o.id === optId) o.votes.push(db.currentUserId);
+      });
+      saveDB();
+      renderMain();
+      toast('Vote counted!');
+    }
+
+    function submitComment(postId) {
+      const input = document.getElementById('c-in-' + postId);
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      const p = db.posts.find((x) => x.id === postId);
+      if (!p) return;
+      p.comments = p.comments || [];
+      p.comments.push({ id: uid('c'), authorId: db.currentUserId, text, likes: [], createdAt: Date.now() });
+      pushNotif(p.authorId, `${me()?.name || 'Someone'} commented on your post.`, '💬');
+      saveDB();
+      renderMain();
+    }
+
+    function likeComment(postId, cid) {
+      const p = db.posts.find((x) => x.id === postId);
+      const c = p?.comments?.find((x) => x.id === cid);
+      if (!c) return;
+      const set = new Set(c.likes || []);
+      if (set.has(db.currentUserId)) set.delete(db.currentUserId);
+      else set.add(db.currentUserId);
+      c.likes = [...set];
+      saveDB();
+      renderMain();
+    }
+
+    function toggleSave(postId) {
+      const p = db.posts.find((x) => x.id === postId);
+      if (!p) return;
+      const set = new Set(p.savedBy || []);
+      if (set.has(db.currentUserId)) { set.delete(db.currentUserId); toast('Removed from Saved'); }
+      else { set.add(db.currentUserId); toast('Saved to bookmarks!'); }
+      p.savedBy = [...set];
+      saveDB();
+      renderMain();
+    }
+
+    function sharePost(postId) {
+      const temp = document.createElement('input');
+      temp.value = `PRETORIOUS84 Post #${postId}`;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      toast('Post link copied!');
+    }
+
+    function deletePost(postId) {
+      db.posts = db.posts.filter((p) => p.id !== postId);
+      saveDB();
+      renderMain();
+      renderRightPanel();
+      toast('Post deleted');
+    }
+
+    // Hangout Rooms
+    function viewRooms() {
+      const active = ROOMS.find((r) => r.id === ui.activeRoom) || ROOMS[0];
+      const msgs = db.messages.filter((m) => m.room === active.id);
+      return `
+        <div class="pop-in glass rounded-3xl overflow-hidden shadow-sm flex flex-col md:flex-row h-[72vh] min-h-[480px]">
+          <div class="md:w-52 border-b md:border-b-0 md:border-r border-slate-200/70 dark:border-white/10 p-3 flex md:flex-col gap-1.5 overflow-x-auto no-scrollbar">
+            <p class="hidden md:block px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Rooms</p>
+            ${ROOMS.map((r) => `<button onclick="ui.activeRoom='${r.id}'; renderMain();" class="text-left px-3 py-2.5 rounded-2xl text-xs font-bold shrink-0 transition ${r.id === active.id ? 'accent-grad text-white shadow' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/5'}">${esc(r.name)}</button>`).join('')}
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <div class="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/10">
+              <h3 class="text-sm font-extrabold">${esc(active.name)}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${esc(active.desc)}</p>
+            </div>
+            <div id="chat-box" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+              ${msgs.length ? msgs.map((m) => {
+                const u = getUser(m.authorId);
+                const isMe = m.authorId === db.currentUserId;
+                return `
+                  <div class="flex items-start gap-2.5 ${isMe ? 'flex-row-reverse' : ''}">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0" style="background:${u.color}">${avatarContent(u)}</div>
+                    <div class="max-w-[78%] flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="text-[11px] font-bold">${esc(u.name.split(' ')[0])}</span>
+                        <span class="text-[10px] text-slate-400">${timeAgo(m.createdAt)}</span>
+                      </div>
+                      <div class="px-4 py-2.5 rounded-2xl text-sm ${isMe ? 'accent-grad text-white rounded-tr-sm' : 'glass-soft rounded-tl-sm'}">${esc(m.text)}</div>
+                      <div class="flex items-center gap-1 mt-1">
+                        ${Object.entries(m.reactions || {}).map(([em, arr]) => arr.length ? `<button onclick="reactMsg('${m.id}','${em}')" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200/70 dark:bg-white/10">${em} ${arr.length}</button>` : '').join('')}
+                        <button onclick="reactMsg('${m.id}','🔥')" class="text-[10px] text-slate-400 hover:text-cyanx px-1">+🔥</button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('') : `<div class="h-full flex flex-col items-center justify-center text-center p-6"><p class="text-3xl mb-2">💬</p><p class="text-sm font-bold">Quiet in here...</p><p class="text-xs text-slate-400 mt-1">Start the conversation in ${esc(active.name)}.</p></div>`}
+            </div>
+            <div class="p-3 border-t border-slate-200/70 dark:border-white/10 flex items-center gap-2">
+              <input id="chat-in" type="text" placeholder="Message ${esc(active.name)}..." onkeydown="if(event.key==='Enter') sendMsg()" class="flex-1 px-4 py-2.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-cyanx/50" />
+              <button onclick="sendMsg()" class="px-5 py-2.5 rounded-full accent-grad text-white text-xs font-bold shadow">Send</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function sendMsg() {
+      const input = document.getElementById('chat-in');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      db.messages.push({ id: uid('m'), room: ui.activeRoom, authorId: db.currentUserId, text, reactions: {}, createdAt: Date.now() });
+      saveDB();
+      renderMain();
+    }
+
+    function reactMsg(msgId, em) {
+      const m = db.messages.find((x) => x.id === msgId);
+      if (!m) return;
+      m.reactions = m.reactions || {};
+      const set = new Set(m.reactions[em] || []);
+      if (set.has(db.currentUserId)) set.delete(db.currentUserId);
+      else set.add(db.currentUserId);
+      m.reactions[em] = [...set];
+      saveDB();
+      renderMain();
+    }
+
+    // Events
+    function viewEvents() {
+      const list = db.events.filter((e) => !ui.search || e.title.toLowerCase().includes(ui.search));
+      return `
+        <div class="pop-in">
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <div>
+              <h2 class="font-display text-2xl font-bold">Events & Plans</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Organize hangouts and track who's coming.</p>
+            </div>
+            <button onclick="openEventModal()" class="px-4 py-2.5 rounded-full accent-grad text-white text-xs font-bold shadow shrink-0">+ New Plan</button>
+          </div>
+          ${list.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${list.map((ev) => {
+                const mine = ev.going.includes(db.currentUserId) ? 'going' : ev.maybe.includes(db.currentUserId) ? 'maybe' : ev.cant.includes(db.currentUserId) ? 'cant' : null;
+                return `
+                  <div class="glass rounded-3xl p-5 flex flex-col justify-between shadow-sm">
+                    <div>
+                      <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl glass-soft flex items-center justify-center text-2xl">${esc(ev.emoji)}</div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emeraldx/15 text-emerald-500">${ev.going.length} going</span>
+                      </div>
+                      <h3 class="text-lg font-extrabold mt-4">${esc(ev.title)}</h3>
+                      <p class="text-xs font-semibold text-cyan-500 mt-1">${esc(ev.date)} • ${esc(ev.location)}</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${esc(ev.desc)}</p>
+                      <p class="text-[11px] text-slate-400 mt-3">${ev.going.map((id) => esc(getUser(id).name.split(' ')[0])).join(', ') || 'No RSVPs yet'}</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-200/60 dark:border-white/10">
+                      <button onclick="rsvpEvent('${ev.id}','going')" class="py-2 rounded-xl text-xs font-bold transition ${mine==='going'?'bg-emeraldx text-white':'glass-soft'}">I'm In</button>
+                      <button onclick="rsvpEvent('${ev.id}','maybe')" class="py-2 rounded-xl text-xs font-bold transition ${mine==='maybe'?'bg-amber-500 text-white':'glass-soft'}">Maybe</button>
+                      <button onclick="rsvpEvent('${ev.id}','cant')" class="py-2 rounded-xl text-xs font-bold transition ${mine==='cant'?'bg-slate-600 text-white':'glass-soft'}">Can't</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>` : `<div class="glass rounded-3xl p-12 text-center"><p class="text-4xl mb-2">📅</p><p class="text-sm font-bold">No plans yet</p><p class="text-xs text-slate-400 mt-1">Create the first hangout for PRETORIOUS84.</p></div>`}
+        </div>`;
+    }
+
+    function submitEvent() {
+      const title = document.getElementById('ev-title').value.trim();
+      if (!title) return toast('Enter an event title.');
+      db.events.unshift({
+        id: uid('ev'),
+        title,
+        date: document.getElementById('ev-date').value.trim() || 'TBD',
+        location: document.getElementById('ev-location').value.trim() || 'Group Chat',
+        emoji: document.getElementById('ev-emoji').value.trim() || '🎉',
+        desc: document.getElementById('ev-desc').value.trim() || 'Good vibes only.',
+        going: [db.currentUserId],
+        maybe: [],
+        cant: [],
+        createdAt: Date.now(),
+      });
+      ['ev-title', 'ev-date', 'ev-location', 'ev-desc'].forEach((id) => (document.getElementById(id).value = ''));
+      saveDB();
+      closeEventModal();
+      renderMain();
+      toast('Event posted!');
+    }
+
+    function rsvpEvent(evId, status) {
+      const ev = db.events.find((x) => x.id === evId);
+      if (!ev) return;
+      ev.going = ev.going.filter((id) => id !== db.currentUserId);
+      ev.maybe = ev.maybe.filter((id) => id !== db.currentUserId);
+      ev.cant = ev.cant.filter((id) => id !== db.currentUserId);
+      ev[status].push(db.currentUserId);
+      saveDB();
+      renderMain();
+      toast(`RSVP updated for ${ev.title}`);
+    }
+
+    // Crew Directory
+    function viewCrew() {
+      const list = db.users.filter((u) => !ui.search || u.name.toLowerCase().includes(ui.search) || u.handle.toLowerCase().includes(ui.search));
+      return `
+        <div class="pop-in">
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <div>
+              <h2 class="font-display text-2xl font-bold">Crew Directory</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">${db.users.length} registered member${db.users.length === 1 ? '' : 's'}</p>
+            </div>
+            <button onclick="openSwitchModal()" class="px-4 py-2 rounded-full accent-grad text-white text-xs font-bold shadow">+ Add / Switch</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${list.map((u) => {
+              const isMe = u.id === db.currentUserId;
+              return `
+                <div class="glass rounded-3xl p-5 flex flex-col justify-between shadow-sm">
+                  <div>
+                    <div class="flex items-center gap-3">
+                      <div class="relative shrink-0">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-lg font-extrabold text-white shadow" style="background:${u.color}">${avatarContent(u)}</div>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emeraldx ring-2 ring-white dark:ring-panel"></span>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <h3 class="text-sm font-extrabold truncate">${esc(u.name)}</h3>
+                          ${u.isFounder ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-500 uppercase">Founder #1</span>' : ''}
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${esc(u.handle)}</p>
+                      </div>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">${esc(u.bio || '')}</p>
+                  </div>
+                  ${isMe
+                    ? `<button onclick="navigate('profile')" class="mt-4 w-full py-2 rounded-2xl glass-soft text-xs font-bold">Edit My Profile</button>`
+                    : `<button onclick="waveUser('${u.id}','${esc(u.name)}')" class="mt-4 w-full py-2 rounded-2xl glass-soft hover:bg-cyanx hover:text-white text-xs font-bold transition">👋 Wave / Ping</button>`}
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function waveUser(id, name) {
+      const cur = me();
+      if (!cur) return;
+      pushNotif(id, `${cur.name} waved at you!`, '👋');
+      toast(`Waved at ${name}!`);
+    }
+
+    // Profile
+    function viewProfile() {
+      const u = me();
+      if (!u) return '';
+      const myPosts = db.posts.filter((p) => p.authorId === u.id);
+      const savedCount = db.posts.filter((p) => (p.savedBy || []).includes(u.id)).length;
+
+      return `
+        <div class="pop-in space-y-5">
+          <div class="glass rounded-3xl overflow-hidden shadow-sm">
+            <div class="h-28 accent-grad"></div>
+            <div class="px-6 pb-6">
+              <div class="flex items-end justify-between -mt-10 mb-4">
+                <div class="w-20 h-20 rounded-3xl flex items-center justify-center text-2xl font-extrabold text-white shadow-xl ring-4 ring-white dark:ring-panel" style="background:${u.color}">${avatarContent(u)}</div>
+                <button onclick="signOut()" class="px-4 py-1.5 rounded-full bg-rose-500/15 text-rose-500 text-xs font-bold hover:bg-rose-500 hover:text-white transition">Sign Out</button>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-xl font-extrabold">${esc(u.name)}</h2>
+                ${u.isFounder ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-500 uppercase">Founder #1</span>' : ''}
+              </div>
+              <p class="text-sm text-slate-500 dark:text-slate-400">${esc(u.handle)} • ${esc(u.email)}</p>
+              <p class="text-sm mt-2">${esc(u.bio)}</p>
+
+              <div class="grid grid-cols-3 gap-3 mt-5">
+                <div class="glass-soft rounded-2xl p-3 text-center"><p class="text-lg font-extrabold">${myPosts.length}</p><p class="text-[11px] text-slate-400">Posts</p></div>
+                <div class="glass-soft rounded-2xl p-3 text-center"><p class="text-lg font-extrabold">${savedCount}</p><p class="text-[11px] text-slate-400">Saved</p></div>
+                <div class="glass-soft rounded-2xl p-3 text-center"><p class="text-lg font-extrabold">${db.users.length}</p><p class="text-[11px] text-slate-400">Crew</p></div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-slate-200/70 dark:border-white/10 space-y-3">
+                <h3 class="text-sm font-extrabold">Edit Profile</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input id="p-name" type="text" value="${esc(u.name)}" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm" />
+                  <input id="p-handle" type="text" value="${esc(u.handle)}" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm" />
+                </div>
+                <textarea id="p-bio" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm">${esc(u.bio)}</textarea>
+                <div class="grid grid-cols-2 gap-3">
+                  <select id="p-color" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-panel2 border border-slate-200 dark:border-white/10 text-xs">
+                    <option value="linear-gradient(135deg,#06b6d4,#10b981)" ${u.color.includes('#06b6d4')?'selected':''}>Cyan Emerald</option>
+                    <option value="linear-gradient(135deg,#8b5cf6,#ec4899)" ${u.color.includes('#8b5cf6')?'selected':''}>Electric Violet</option>
+                    <option value="linear-gradient(135deg,#f59e0b,#ef4444)" ${u.color.includes('#f59e0b')?'selected':''}>Solar Amber</option>
+                    <option value="linear-gradient(135deg,#3b82f6,#6366f1)" ${u.color.includes('#3b82f6')?'selected':''}>Cobalt Pulse</option>
+                    <option value="linear-gradient(135deg,#14b8a6,#0ea5e9)" ${u.color.includes('#14b8a6')?'selected':''}>Arctic Teal</option>
+                  </select>
+                  <input id="p-emoji" type="text" value="${esc(u.emoji || '')}" maxlength="4" placeholder="Emoji (optional)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm text-center" />
+                </div>
+                <button onclick="saveProfile()" class="px-6 py-2.5 rounded-full accent-grad text-white text-xs font-bold shadow">Save Changes</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400">Your Posts</h3>
+            ${myPosts.length ? myPosts.map(renderPost).join('') : `<div class="glass rounded-3xl p-8 text-center text-xs text-slate-400">You haven't posted yet.</div>`}
+          </div>
+        </div>`;
+    }
+
+    function saveProfile() {
+      const u = me();
+      if (!u) return;
+      const name = document.getElementById('p-name').value.trim();
+      let handle = document.getElementById('p-handle').value.trim().toLowerCase().replace(/\s+/g, '');
+      if (!name) return toast('Display name cannot be empty.');
+      if (handle && !handle.startsWith('@')) handle = '@' + handle;
+      u.name = name;
+      u.handle = handle || u.handle;
+      u.bio = document.getElementById('p-bio').value.trim();
+      u.color = document.getElementById('p-color').value;
+      u.emoji = document.getElementById('p-emoji').value.trim();
+      saveDB();
+      renderChrome();
+      renderMain();
+      toast('Profile saved!');
+    }
+
+    // Close notification popover on outside click
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('notif-popover');
+      if (pop && !pop.classList.contains('hidden') && !pop.parentElement.contains(e.target)) {
+        pop.classList.add('hidden');
+      }
+    });
+
+    // Boot App
+    function boot() {
+      applyTheme();
+      const user = me();
+      if (!user) {
+        document.getElementById('app').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        const hint = document.getElementById('auth-member-hint');
+        hint.textContent = db.users.length === 0 ? 'First account becomes Founder #1' : `${db.users.length} account(s) ready`;
+        const wrap = document.getElementById('quick-accounts-wrap');
+        if (db.users.length > 0) {
+          wrap.classList.remove('hidden');
+          document.getElementById('quick-accounts-list').innerHTML = db.users.map((u) => `
+            <button onclick="quickLogin('${u.id}')" class="flex items-center gap-2 px-3 py-1.5 rounded-full glass-soft hover:border-cyanx/50 text-xs font-semibold transition">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white" style="background:${u.color}">${avatarContent(u)}</span>
+              <span>${esc(u.name.split(' ')[0])}</span>
+            </button>`).join('');
+        } else {
+          wrap.classList.add('hidden');
+        }
+        return;
+      }
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      renderChrome();
+      renderMain();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
+```
